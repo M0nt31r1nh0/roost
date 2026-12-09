@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src http://127.0.0.1:* ws://127.0.0.1:*; font-src 'self' data:"
+    />
+    <title>Roost</title>
+    <link rel="stylesheet" href="../../node_modules/@xterm/xterm/css/xterm.css" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div id="app">
+      <aside id="sidebar">
+        <div class="sidebar-top drag">
+          <button class="icon-btn no-drag" id="btn-palette" title="Search  ⌘K"><span data-icon="search"></span></button>
+        </div>
+        <nav class="nav">
+          <button class="nav-item" id="btn-new"><span data-icon="plus"></span>New session<span class="kbd">⌘N</span></button>
+          <button class="nav-item" id="btn-grid"><span data-icon="grid"></span>All terminals<span class="kbd">⌘G</span></button>
+          <button class="nav-item" id="btn-map"><span data-icon="map"></span>Chat map<span class="kbd">⌘J</span></button>
+          <button class="nav-item" id="btn-projects"><span data-icon="folder"></span>Projects</button>
+        </nav>
+        <label class="search"><span data-icon="filter"></span><input id="sidebar-search" placeholder="Filter" spellcheck="false" /></label>
+        <div id="session-list"></div>
+        <div class="sidebar-footer">
+          <button class="nav-item" id="btn-settings"><span data-icon="settings"></span>Settings<span class="kbd">⌘,</span></button>
+        </div>
+      </aside>
+
+      <main id="main">
+        <div id="view-home" class="view"></div>
+        <div id="view-session" class="view hidden">
+          <header id="session-toolbar" class="topbar drag"></header>
+          <div id="session-body">
+            <div id="terminal-host"></div>
+            <div id="session-overlay" class="hidden"></div>
+          </div>
+        </div>
+        <div id="view-grid" class="view hidden">
+          <header class="topbar drag">
+            <h2>All terminals</h2>
+            <div class="grid-tools no-drag">
+              <select id="grid-filter"></select>
+              <button class="icon-btn" id="grid-close" title="Close"><span data-icon="x"></span></button>
+            </div>
+          </header>
+          <div id="grid"></div>
+        </div>
+        <div id="view-map" class="view hidden">
+          <header class="topbar drag">
+            <h2>Chat map</h2>
+            <span class="hint map-sub">How chats connect: hand-offs between agents, subtasks and linked shells</span>
+            <div class="grid-tools no-drag">
+              <button class="btn small" id="map-new"><span data-icon="plus"></span>New chat</button>
+              <select id="map-project"></select>
+              <label class="check-row map-check"><input type="checkbox" id="map-archived" />Archived</label>
+              <div class="zoom-group">
+                <button class="icon-btn" id="map-zoom-out" title="Zoom out"><span data-icon="minus"></span></button>
+                <button class="zoom-level" id="map-fit" title="Fit to window"><span id="map-zoom-level">100%</span></button>
+                <button class="icon-btn" id="map-zoom-in" title="Zoom in"><span data-icon="plus"></span></button>
+              </div>
+              <button class="icon-btn" id="map-close" title="Close"><span data-icon="x"></span></button>
+            </div>
+          </header>
+          <div id="map-canvas" tabindex="0"></div>
+        </div>
+        <div id="view-project" class="view hidden"></div>
+      </main>
+
+      <aside id="panel" class="hidden">
+        <div class="panel-tabs drag">
+          <button class="tab no-drag" data-tab="git">Changes</button>
+          <button class="tab no-drag" data-tab="files">Files</button>
+          <button class="tab no-drag" data-tab="task">Task</button>
+          <button class="tab no-drag" data-tab="info">Details</button>
+          <span class="spacer"></span>
+          <button class="icon-btn no-drag" id="panel-refresh" title="Refresh"><span data-icon="refresh"></span></button>
+        </div>
+        <div id="panel-body"></div>
+      </aside>
+    </div>
+
+    <div id="modal-root"></div>
+    <div id="toast-root"></div>
+    <div id="menu-root"></div>
+    <div id="connecting" class="connecting">Connecting…</div>
+
+    <script src="../../node_modules/@xterm/xterm/lib/xterm.js"></script>
+    <script src="../../node_modules/@xterm/addon-fit/lib/addon-fit.js"></script>
+    <script src="../../node_modules/@xterm/addon-web-links/lib/addon-web-links.js"></script>
+    <script src="app.js"></script>
+    <script src="map.js"></script>
+  </body>
+</html>

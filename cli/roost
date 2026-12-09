@@ -1,0 +1,23 @@
+#!/bin/sh
+# Launcher for the roost CLI. Uses Node.js when available, otherwise the
+# Roost app's own bundled runtime.
+SELF="$0"
+while [ -L "$SELF" ]; do
+  LINK=$(readlink "$SELF")
+  case "$LINK" in
+    /*) SELF="$LINK" ;;
+    *) SELF="$(dirname "$SELF")/$LINK" ;;
+  esac
+done
+DIR=$(cd "$(dirname "$SELF")" && pwd)
+
+if command -v node >/dev/null 2>&1; then
+  exec node "$DIR/roost.js" "$@"
+fi
+APP_BIN="$DIR/../../Frameworks/Roost Helper.app/Contents/MacOS/Roost Helper"
+[ -x "$APP_BIN" ] || APP_BIN="$DIR/../../MacOS/Roost"
+if [ -x "$APP_BIN" ]; then
+  ELECTRON_RUN_AS_NODE=1 exec "$APP_BIN" "$DIR/roost.js" "$@"
+fi
+echo "roost: Node.js was not found and the Roost app runtime is unavailable." >&2
+exit 1
